@@ -3,8 +3,8 @@ const SUPABASE_KEY = "sb_publishable_wlFCHv9Yz17LMO3AaAArNQ_wNkeq9tj";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const hoy = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
-document.getElementById("reserva-fecha").min = hoy; // para que no se puedan seleccionar fechas pasadas
+const hoy = new Date().toISOString().split("T")[0];
+document.getElementById("reserva-fecha").min = hoy;
 
 async function cargarHorarios() {
   // carga franjas horarias disponibles según fecha y cantidad de personas
@@ -94,6 +94,7 @@ function crearFranja(franja) {
     boton.setAttribute("aria-pressed", "true"); // selecciona el botón clickeado
     document.getElementById("reserva-horario").value = franja.hora.slice(0, 5); // guarda la franja horaria seleccionada en un input oculto para enviarla con el formulario
     cargarDatosReserva(); // actualiza los datos de la reserva en el resumen
+    document.getElementById("datos-reserva-titulo").scrollIntoView();
   });
 
   meta.append(punto, etiqueta); // agrega el punto y la etiqueta al contenedor de meta
@@ -117,6 +118,28 @@ function cargarDatosReserva() {
   document.getElementById("personas").textContent = personas;
 }
 
+function msg_reservaCreada(reserva) {
+  const card = document.getElementById("confirmacion-reserva");
+  const fechaFormateada = reserva.fecha.split("-").reverse().join("/");
+  document.getElementById("confirmacion-reserva-nombre").textContent =
+    reserva.nombre;
+  document.getElementById("confirmacion-reserva-fecha").textContent =
+    fechaFormateada;
+  document.getElementById("confirmacion-reserva-horario").textContent =
+    reserva.horario + " hs";
+  document.getElementById("confirmacion-reserva-personas").textContent =
+    reserva.personas;
+
+  card.hidden = false;
+  card.focus();
+}
+
+function msg_error() {
+  const card = document.getElementById("error-reserva");
+  card.hidden = false;
+  card.focus();
+}
+
 async function crearReserva(reserva) {
   // crea una reserva en la base de datos
   let p_fecha = reserva.fecha;
@@ -134,14 +157,19 @@ async function crearReserva(reserva) {
     p_email,
     p_telefono,
   });
-  if (error) {// si hay error al crear la reserva, muestra un mensaje de error
-    alert("Error al crear la reserva. Por favor, inténtalo de nuevo.");
+  if (error) {
+    // si hay error al crear la reserva, muestra un mensaje de error
+    console.error("Error al crear la reserva:", error);
+    msg_error();
+  } else {
+    msg_reservaCreada(reserva);
   }
   return data;
 }
 
 const limpiarFranjas = () => {
   // limpia las franjas horarias mostradas en el contenedor
+
   document.querySelector(".r-franjas").replaceChildren();
 };
 
@@ -165,7 +193,6 @@ function setBotonEnviando(enviando) {
   const submitBtn = document.getElementById("btn-confirmar-reserva");
   submitBtn.disabled = enviando;
   submitBtn.textContent = enviando ? "Enviando..." : "Reservar";
-  submitBtn.classList.toggle("r-boton--disabled", enviando);
 }
 
 const form = document.getElementById("reservar");
@@ -176,8 +203,8 @@ form.addEventListener("submit", async (e) => {
   try {
     setBotonEnviando(true);
     const reservaCreada = await crearReserva(reserva);
-    console.log("Reserva creada:", reservaCreada);
-  } catch (error) {//para errores genericos, como problemas de red o errores inesperados
+  } catch (error) {
+    //para errores genericos, como problemas de red o errores inesperados
     console.error(error);
   } finally {
     setBotonEnviando(false);
