@@ -1,3 +1,19 @@
+/* Enlaces de WhatsApp propios del local (no los del catálogo).
+   data-wa-num permite usar el número de cada local; por defecto, San Justo. */
+(function () {
+  var porDefecto = "5491151118183"; // WhatsApp San Justo
+  document.querySelectorAll("[data-amida-wa]").forEach(function (a) {
+    var num = a.getAttribute("data-wa-num") || porDefecto;
+    var msg = a.getAttribute("data-amida-wa");
+    a.setAttribute(
+      "href",
+      "https://wa.me/" + num + (msg ? "?text=" + encodeURIComponent(msg) : ""),
+    );
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+  });
+})();
+
 const SUPABASE_URL = "https://fvoigwlicfnflymdbbwq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_wlFCHv9Yz17LMO3AaAArNQ_wNkeq9tj";
 
@@ -109,7 +125,7 @@ const limpiarInputOculto = () => {
 };
 
 function cargarDatosReserva() {
-  let horario = document.getElementById("reserva-horario").value;
+  let horario = document.getElementById("reserva-horario").value + " hs";
   let fecha = document.getElementById("reserva-fecha").value;
   let personas = document.getElementById("reserva-personas").value;
 
@@ -117,10 +133,64 @@ function cargarDatosReserva() {
   document.getElementById("fecha").textContent = fecha;
   document.getElementById("personas").textContent = personas;
 }
+let datosPago = null;
+
+async function cargarDatosPago() {
+  datosPago = await datos_pago();
+}
+cargarDatosPago();
+
+function waLink(numero, mensaje) {
+  // genera un enlace de WhatsApp con el mensaje opcional
+  return "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
+}
 
 function msg_reservaCreada(reserva, data) {
-  const card = document.getElementById("confirmacion-reserva");
+  const NUMERO_RESPALDO = "5491151118183"; // número de WhatsApp por defecto si no hay datos de pago
   const fechaFormateada = reserva.fecha.split("-").reverse().join("/");
+  if (!datosPago) {
+    // si los datos de pago no se cargaron por algun error los vuelvo a intentar cargar
+    cargarDatosPago();
+  }
+  const mensaje_wsp = `Hola, te envío el comprobante de mi reserva.
+    Código: ${data.codigo}
+    Nombre: ${reserva.nombre}
+    Cantidad de personas: ${reserva.personas}
+    Fecha: ${fechaFormateada}
+    Hora: ${reserva.horario} hs`;
+  const card = document.getElementById("confirmacion-reserva");
+
+  const filaAlias = document
+    .getElementById("confirmacion-reserva-alias")
+    .closest(".r-confirmacion__dato");
+  const filaTitular = document
+    .getElementById("confirmacion-reserva-titular")
+    .closest(".r-confirmacion__dato");
+  const mensaje = document.getElementById("confirmacion-reserva-mensaje");
+  document.getElementById("confirmacion-reserva-wa").setAttribute(
+    "href",
+    waLink(
+      datosPago?.whatsapp_numero || NUMERO_RESPALDO, // si no hay datos de pago, usa el número de WhatsApp por defecto
+      mensaje_wsp,
+    ),
+  );
+
+  if (datosPago) {
+    filaAlias.hidden = false;
+    filaTitular.hidden = false;
+    document.getElementById("confirmacion-reserva-alias").textContent =
+      datosPago.alias_pago;
+    document.getElementById("confirmacion-reserva-titular").textContent =
+      datosPago.titular_cuenta;
+    mensaje.textContent =
+      "Para confirmar tu reserva, transferí la seña al alias indicado y enviá el comprobante por WhatsApp con tu código antes del vencimiento. Si no, el lugar se libera.";
+  } else {
+    filaAlias.hidden = true;
+    filaTitular.hidden = true;
+    mensaje.textContent =
+      "No pudimos mostrarte los datos de transferencia. Escribinos por WhatsApp con tu código de reserva y te los enviamos.";
+  }
+
   const montoFormateado = new Intl.NumberFormat("es-AR", {
     style: "currency",
     currency: "ARS",
@@ -210,6 +280,16 @@ function setBotonEnviando(enviando) {
   const submitBtn = document.getElementById("btn-confirmar-reserva");
   submitBtn.disabled = enviando;
   submitBtn.textContent = enviando ? "Enviando..." : "Reservar";
+}
+
+async function datos_pago() {
+  const { data: pago, error } = await db.rpc("datos_pago");
+  if (error) {
+    console.error("Error al obtener los datos de pago:", error);
+    return null;
+  }
+  console.log("Datos de pago obtenidos:", pago);
+  return pago;
 }
 
 const form = document.getElementById("reservar");

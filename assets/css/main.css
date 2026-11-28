@@ -744,6 +744,11 @@ p { color: var(--color-text-secondary); }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: 0.35rem;
 }
+/* Alias y titular van en un bloque aparte del detalle de la reserva. */
+.r-confirmacion__resumen--titular {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0;
+}
 .r-confirmacion__dato {
   display: grid;
   gap: 0.25rem;

@@ -533,7 +533,7 @@
             </div>
 
             <div class="r-datos__acciones">
-              <button class="r-btn r-btn--primary" type="submit" id="btn-confirmar-reserva">Enviar solicitud</button>
+              <button class="r-btn r-btn--primary" type="submit" id="btn-confirmar-reserva">Reservar</button>
               <p class="r-note">Te confirmamos la reserva por WhatsApp o por mail.</p>
             </div>
           </section>
@@ -557,7 +557,7 @@
 
             <div class="r-confirmacion__contenido">
               <span class="r-eyebrow r-eyebrow--solo" id="confirmacion-reserva-estado">Reserva registrada</span>
-              <h3 class="r-kicker r-confirmacion__titulo" id="confirmacion-reserva-titulo">¡Tu reserva está Lista para confirmar!</h3>
+              <h3 class="r-kicker r-confirmacion__titulo" id="confirmacion-reserva-titulo">¡Tu reserva está pendiente de pago!</h3>
               <p class="r-note r-confirmacion__texto" id="confirmacion-reserva-mensaje">
                 Gracias por elegir Amida Sushi. Guardamos tu solicitud y te esperamos en el local.
               </p>
@@ -593,12 +593,24 @@
                 </div>
               </dl>
 
+              <dl class="r-confirmacion__resumen r-confirmacion__resumen--titular" id="confirmacion-reserva-titular-datos" aria-label="Alias y titular de la reserva">
+                <div class="r-confirmacion__dato">
+                  <dt>Alias</dt>
+                  <dd id="confirmacion-reserva-alias">—</dd>
+                </div>
+                <div class="r-confirmacion__dato">
+                  <dt>Titular</dt>
+                  <dd id="confirmacion-reserva-titular">—</dd>
+                </div>
+              </dl>
+
               <p class="r-note r-confirmacion__aviso" id="confirmacion-reserva-aviso">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
                 Te enviamos el detalle por WhatsApp o correo. Si necesitás cambiar algo, respondé a ese mensaje.
               </p>
 
               <div class="r-confirmacion__acciones" id="confirmacion-reserva-acciones">
+                <a class="r-btn r-btn--primary r-btn--sm" id="confirmacion-reserva-wa" href="#" target="_blank" rel="noopener noreferrer">Enviar comprobante por WhatsApp</a>
                 <a class="r-btn r-btn--ghost r-btn--sm" href="#locales">Ver locales y horarios</a>
               </div>
             </div>
@@ -866,19 +878,6 @@
             card.style.display = mostrar ? "" : "none";
           });
         });
-      });
-    })();
-
-    /* Enlaces de WhatsApp propios del local (no los del catálogo).
-       data-wa-num permite usar el número de cada local; por defecto, San Justo. */
-    (function () {
-      var porDefecto = "5491132902409"; // WhatsApp San Justo
-      document.querySelectorAll("[data-amida-wa]").forEach(function (a) {
-        var num = a.getAttribute("data-wa-num") || porDefecto;
-        var msg = a.getAttribute("data-amida-wa");
-        a.setAttribute("href", "https://wa.me/" + num + (msg ? "?text=" + encodeURIComponent(msg) : ""));
-        a.setAttribute("target", "_blank");
-        a.setAttribute("rel", "noopener noreferrer");
       });
     })();
   </script>
