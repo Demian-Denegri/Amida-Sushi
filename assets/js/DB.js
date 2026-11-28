@@ -153,11 +153,11 @@ function msg_reservaCreada(reserva, data) {
     cargarDatosPago();
   }
   const mensaje_wsp = `Hola, te envío el comprobante de mi reserva.
-    Código: ${data.codigo}
-    Nombre: ${reserva.nombre}
-    Cantidad de personas: ${reserva.personas}
-    Fecha: ${fechaFormateada}
-    Hora: ${reserva.horario} hs`;
+  Código: ${data.codigo}
+  Nombre: ${reserva.nombre}
+  Cantidad de personas: ${reserva.personas}
+  Fecha: ${fechaFormateada}
+  Hora: ${reserva.horario} hs`;
   const card = document.getElementById("confirmacion-reserva");
 
   const filaAlias = document
