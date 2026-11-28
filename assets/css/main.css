@@ -18,6 +18,7 @@
   --color-accent-secondary: #8c3b2e;
   --color-border: #343530;
   --color-border-soft: rgba(52, 53, 48, 0.6);
+  --color-border-hover: #4a4b45;
   --color-shadow: rgba(0, 0, 0, 0.55);
 
   /* tipografía */
@@ -84,7 +85,6 @@ p { color: var(--color-text-secondary); }
 
 .r-section { padding-block: clamp(3.8rem, 8vw, 7.5rem); }
 .r-section--tight { padding-block: clamp(2.6rem, 5vw, 4.5rem); }
-.r-section--surface { background: var(--color-surface-2); }
 
 .r-divider {
   height: 1px;
@@ -92,6 +92,18 @@ p { color: var(--color-text-secondary); }
   margin: 0;
   border: 0;
   background: var(--color-border);
+}
+
+/* superficie común de tarjetas y paneles */
+.r-card,
+.r-plan,
+.r-locale,
+.r-reserva,
+.r-quote,
+.r-cta {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
 }
 
 /* etiqueta de sección */
@@ -166,7 +178,10 @@ p { color: var(--color-text-secondary); }
   color: var(--color-text);
   border-color: var(--color-border);
 }
-.r-btn--ghost:hover { background: var(--color-surface); border-color: #4a4b45; }
+.r-btn--ghost:hover,
+.r-bar__back:hover { background: var(--color-surface); border-color: var(--color-border-hover); }
+
+.r-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
 .r-btn--block { width: 100%; }
 .r-btn--sm { min-height: 40px; padding: 0.55rem 1.05rem; font-size: 0.7rem; letter-spacing: 0.12em; }
@@ -197,7 +212,6 @@ p { color: var(--color-text-secondary); }
   color: var(--color-text);
   transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
-.r-bar__back:hover { background: var(--color-surface); border-color: #4a4b45; }
 .r-bar__back svg { width: 15px; height: 15px; }
 .r-bar__tag { margin-left: auto; display: inline-flex; align-items: center; gap: 0.5rem; }
 .r-bar__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); }
@@ -230,15 +244,19 @@ p { color: var(--color-text-secondary); }
 
 .r-nav { display: flex; align-items: center; gap: 1.9rem; }
 .r-nav__links { display: flex; align-items: center; gap: 1.6rem; }
-.r-nav__links a {
-  position: relative;
-  padding: 0.35rem 0;
+/* enlaces de navegación y pie comparten tipografía */
+.r-nav__links a,
+.r-footer__links a {
   font-family: var(--font-heading);
   font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
+}
+.r-nav__links a {
+  position: relative;
+  padding: 0.35rem 0;
+  letter-spacing: 0.14em;
   transition: color 0.2s var(--ease);
 }
 .r-nav__links a::after {
@@ -346,8 +364,9 @@ p { color: var(--color-text-secondary); }
 .r-kicker { font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 600; margin-bottom: 0.9rem; text-transform: uppercase; letter-spacing: 0.01em; }
 
 .r-days { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.r-day {
-  padding: 0.42rem 1rem;
+/* base compartida por los "pills" de días y filtros del menú */
+.r-day,
+.r-tabs button {
   border: 1px solid var(--color-border);
   border-radius: 999px;
   font-family: var(--font-heading);
@@ -357,12 +376,9 @@ p { color: var(--color-text-secondary); }
   text-transform: uppercase;
   color: var(--color-text-secondary);
 }
-.r-day.is-on { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-bg); }
+.r-day { padding: 0.42rem 1rem; }
 
 .r-plan {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
   padding: clamp(1.7rem, 3vw, 2.4rem);
   display: grid;
   gap: 1.1rem;
@@ -396,7 +412,6 @@ p { color: var(--color-text-secondary); }
 .r-frame img { width: 100%; height: 100%; object-fit: cover; }
 .r-frame--4x3 img { aspect-ratio: 4 / 3; }
 .r-frame--3x4 img { aspect-ratio: 3 / 4; }
-.r-frame--1x1 img { aspect-ratio: 1 / 1; }
 
 /* ------------------------------------------------------------------ menú -- */
 .r-tabs {
@@ -408,29 +423,20 @@ p { color: var(--color-text-secondary); }
 }
 .r-tabs button {
   padding: 0.6rem 1.1rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
   transition: color 0.2s var(--ease), border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
-.r-tabs button:hover { color: var(--color-text); border-color: #4a4b45; }
+.r-tabs button:hover { color: var(--color-text); border-color: var(--color-border-hover); }
+.r-day.is-on,
 .r-tabs button.is-active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-bg); }
 
 .r-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
 .r-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
   overflow: hidden;
   display: grid;
   transition: border-color 0.28s var(--ease), transform 0.28s var(--ease);
 }
-.r-card:hover { border-color: #4a4b45; transform: translateY(-4px); }
+.r-card:hover,
+.r-card.reveal.is-visible:hover { border-color: var(--color-border-hover); transform: translateY(-4px); }
 .r-card__photo { aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 1px solid var(--color-border); background: #0e100f; }
 .r-card__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
 .r-card:hover .r-card__photo img { transform: scale(1.045); }
@@ -451,15 +457,11 @@ p { color: var(--color-text-secondary); }
   padding-top: 0.9rem;
   border-top: 1px solid var(--color-border-soft);
 }
-.r-price { font-family: var(--font-heading); font-weight: 600; font-size: 1rem; color: var(--color-text); }
 .r-card__foot .r-btn { width: 100%; }
 
 /* --------------------------------------------------------------- locales -- */
 .r-locales { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
 .r-locale {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
   padding: clamp(1.5rem, 3vw, 2rem);
   display: grid;
   gap: 1.1rem;
@@ -489,9 +491,6 @@ p { color: var(--color-text-secondary); }
 /* -------------------------------------------------- reserva / horarios ---- */
 .r-reserva {
   margin-top: 3.5rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
   padding: clamp(1.5rem, 3vw, 2.2rem);
   display: grid;
   gap: 1.6rem;
@@ -527,7 +526,7 @@ p { color: var(--color-text-secondary); }
   color-scheme: dark;
 }
 .r-campo input:hover,
-.r-campo select:hover { border-color: #4a4b45; }
+.r-campo select:hover { border-color: var(--color-border-hover); }
 .r-campo select { cursor: pointer; }
 
 .r-franjas {
@@ -589,56 +588,27 @@ p { color: var(--color-text-secondary); }
 }
 .r-franja:hover::before { opacity: 1; }
 
-.r-franja[aria-pressed="true"],
-.r-franja.r-franja--seleccionada {
+.r-franja[aria-pressed="true"] {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-bg);
   box-shadow: none;
   transform: none;
 }
-.r-franja[aria-pressed="true"]::before,
-.r-franja.r-franja--seleccionada::before { opacity: 0; }
+.r-franja[aria-pressed="true"]::before { opacity: 0; }
 .r-franja[aria-pressed="true"] .r-franja__hora,
-.r-franja.r-franja--seleccionada .r-franja__hora,
-.r-franja[aria-pressed="true"] .r-franja__detalle,
-.r-franja.r-franja--seleccionada .r-franja__detalle { color: var(--color-bg); }
-.r-franja[aria-pressed="true"] .r-franja__punto,
-.r-franja.r-franja--seleccionada .r-franja__punto { background: var(--color-bg); box-shadow: none; }
+.r-franja[aria-pressed="true"] .r-franja__detalle { color: var(--color-bg); }
+.r-franja[aria-pressed="true"] .r-franja__punto { background: var(--color-bg); box-shadow: none; }
 
-.r-franja:disabled,
-.r-franja.r-franja--sin-lugar {
+.r-franja:disabled {
   opacity: 0.42;
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
 }
-.r-franja:disabled:hover,
-.r-franja.r-franja--sin-lugar:hover { border-color: var(--color-border); transform: none; box-shadow: none; }
-.r-franja:disabled::before,
-.r-franja.r-franja--sin-lugar::before { opacity: 0; }
-.r-franja:disabled .r-franja__punto,
-.r-franja.r-franja--sin-lugar .r-franja__punto { background: var(--color-accent-secondary); box-shadow: none; }
-
-/* Esqueleto opcional mientras el JS busca disponibilidad */
-.r-franja--cargando { pointer-events: none; }
-.r-franja--cargando .r-franja__hora,
-.r-franja--cargando .r-franja__detalle {
-  display: block;
-  height: 0.85rem;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, var(--color-border) 25%, #45463f 50%, var(--color-border) 75%);
-  background-size: 200% 100%;
-  color: transparent;
-  animation: r-shimmer 1.3s linear infinite;
-}
-.r-franja--cargando .r-franja__hora { width: 55%; height: 1rem; }
-.r-franja--cargando .r-franja__detalle { width: 72%; margin-top: 0.15rem; }
-.r-franja--cargando .r-franja__punto { display: none; }
-@keyframes r-shimmer {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
-}
+.r-franja:disabled:hover { border-color: var(--color-border); transform: none; box-shadow: none; }
+.r-franja:disabled::before { opacity: 0; }
+.r-franja:disabled .r-franja__punto { background: var(--color-accent-secondary); box-shadow: none; }
 
 .r-reserva__mensajes { display: grid; gap: 0.4rem; }
 .r-mensaje--cargando { color: var(--color-text-secondary); }
@@ -654,11 +624,8 @@ p { color: var(--color-text-secondary); }
   border-top: 1px solid var(--color-border);
 }
 
-/* :has() permite reaccionar al estado del botón sin modificar el JS.
+/* Se muestra con :has() al elegir una franja (ver bloque @supports más abajo).
    El navegador que no lo soporte sigue viendo el formulario original. */
-@supports selector(:has(*)) {
-  .r-reserva:has(.r-franja[aria-pressed="true"]) .r-datos { display: grid; }
-}
 
 .r-datos .r-head { max-width: none; }
 .r-datos .r-kicker { margin-bottom: 0; }
@@ -666,32 +633,31 @@ p { color: var(--color-text-secondary); }
 /* Los valores del resumen se cargan por id desde JS (#fecha, #horario,
    #personas). CSS solo se encarga del aspecto; no inyecta contenido. */
 .r-datos__resumen-valor {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   color: var(--color-text);
   overflow-wrap: anywhere;
 }
 
-.r-datos__resumen {
+/* grillas de resumen: datos y confirmación comparten estructura */
+.r-datos__resumen,
+.r-confirmacion__resumen {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   background: var(--color-border);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   overflow: hidden;
 }
+.r-datos__resumen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .r-datos__resumen-item {
   display: grid;
   gap: 0.35rem;
   align-content: center;
   padding: 1rem 1.15rem;
   background: var(--color-surface-2);
-}
-.r-datos__resumen-valor {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--color-text);
 }
 
 .r-datos__campos {
@@ -700,7 +666,25 @@ p { color: var(--color-text-secondary); }
   gap: 1rem;
 }
 .r-datos__campos .r-campo input::placeholder { color: #7f7f78; opacity: 1; }
-.r-datos__campos .r-campo input:focus { border-color: var(--color-accent); outline: none; }
+.r-datos__campos .r-campo input:focus-visible { border-color: var(--color-accent); }
+
+/* Política de seña: casilla obligatoria antes de enviar la reserva. */
+.r-datos__sena {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.7rem;
+  max-width: 42rem;
+}
+.r-datos__sena input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+.r-datos__sena label { line-height: 1.5; cursor: pointer; }
 
 .r-datos__acciones {
   display: flex;
@@ -709,6 +693,205 @@ p { color: var(--color-text-secondary); }
   gap: 1rem 1.4rem;
 }
 .r-datos__acciones .r-note { flex: 1 1 220px; }
+
+/* Confirmación: estado final del flujo de reserva. Permanece oculto hasta que
+   el JS quita `hidden`. :target permite previsualizarlo con
+   index.html#confirmacion-reserva sin necesidad de tocar JavaScript. */
+.r-confirmacion {
+  display: none;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.6rem);
+  align-items: start;
+  padding: clamp(1.25rem, 3vw, 1.9rem);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(185, 138, 82, 0.10), transparent 60%),
+    var(--color-surface-2);
+  box-shadow: 0 18px 40px -28px var(--color-shadow);
+}
+.r-confirmacion:not([hidden]),
+.r-confirmacion:target {
+  display: grid;
+  animation: r-confirmacion-in 0.45s var(--ease) both;
+}
+@keyframes r-confirmacion-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.r-confirmacion__icono {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 1px solid rgba(111, 170, 122, 0.45);
+  border-radius: 50%;
+  background: rgba(111, 170, 122, 0.10);
+  color: #8cc396;
+  box-shadow: 0 0 0 5px rgba(111, 170, 122, 0.06);
+}
+.r-confirmacion__icono svg { width: 22px; height: 22px; }
+
+.r-confirmacion__contenido { display: grid; gap: 0.65rem; min-width: 0; }
+.r-confirmacion__titulo { font-size: clamp(1.25rem, 2.6vw, 1.7rem); text-transform: uppercase; }
+.r-confirmacion__texto { font-size: 0.98rem; }
+.r-confirmacion__texto strong { color: var(--color-text); font-weight: 600; }
+
+.r-confirmacion__resumen {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 0.35rem;
+}
+/* Alias y titular van en un bloque aparte del detalle de la reserva. */
+.r-confirmacion__resumen--titular {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0;
+}
+.r-confirmacion__dato {
+  display: grid;
+  gap: 0.25rem;
+  align-content: center;
+  padding: 0.8rem 1rem;
+  background: var(--color-surface);
+}
+.r-confirmacion__dato dt {
+  font-family: var(--font-heading);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.r-confirmacion__dato dd {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.r-confirmacion__aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.85rem;
+}
+.r-confirmacion__aviso svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 0.25rem;
+  flex: none;
+  color: var(--color-accent);
+}
+.r-confirmacion__acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.35rem; }
+
+@media (max-width: 860px) {
+  .r-confirmacion__resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .r-confirmacion { grid-template-columns: 1fr; }
+  .r-confirmacion__resumen { grid-template-columns: 1fr; }
+  .r-confirmacion__acciones .r-btn { width: 100%; }
+}
+
+/* :has() permite reaccionar al estado del formulario sin tocar el JS: muestra
+   los datos al elegir franja y retrae el formulario al confirmar la reserva. */
+@supports selector(:has(*)) {
+  .r-reserva:has(.r-franja[aria-pressed="true"]) .r-datos { display: grid; }
+  .r-reserva:has(.r-confirmacion:not([hidden])) > :not(.r-confirmacion),
+  .r-reserva:has(.r-confirmacion:target) > :not(.r-confirmacion) { display: none; }
+}
+
+/* Error: aviso de fallo de la reserva. Se superpone a toda la página (por encima
+   del header y del WhatsApp flotante) con un velo fijo y la card centrada.
+   :target permite previsualizarlo con index.html#error-reserva sin tocar JS. */
+.r-popup-error {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(5, 6, 6, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.r-popup-error:not([hidden]),
+.r-popup-error:target {
+  display: grid;
+  animation: r-popup-error-in 0.3s var(--ease) both;
+}
+@supports selector(:has(*)) {
+  body:has(.r-popup-error:not([hidden])),
+  body:has(.r-popup-error:target) { overflow: hidden; }
+}
+@keyframes r-popup-error-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes r-popup-error-card-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.r-popup-error__fondo { position: absolute; inset: 0; cursor: default; }
+
+.r-popup-error__card {
+  position: relative;
+  width: min(100%, 480px);
+  max-height: calc(100dvh - 2.5rem);
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 1.4rem);
+  align-items: start;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid #c96a5a;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(140, 59, 46, 0.18), transparent 60%),
+    var(--color-surface-2);
+  box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.85);
+  animation: r-popup-error-card-in 0.45s var(--ease) both;
+}
+
+.r-popup-error__icono {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 1px solid rgba(201, 106, 90, 0.5);
+  border-radius: 50%;
+  background: rgba(201, 106, 90, 0.12);
+  color: #e5a097;
+  box-shadow: 0 0 0 5px rgba(201, 106, 90, 0.07);
+}
+.r-popup-error__icono svg { width: 22px; height: 22px; }
+
+.r-popup-error__contenido { display: grid; gap: 0.65rem; min-width: 0; }
+.r-popup-error__titulo { font-size: clamp(1.25rem, 2.6vw, 1.7rem); margin-bottom: 0; }
+.r-popup-error__texto { font-size: 0.98rem; }
+.r-popup-error__texto strong { color: var(--color-text); font-weight: 600; }
+.r-popup-error__aviso { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.85rem; }
+.r-popup-error__aviso svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 0.25rem;
+  flex: none;
+  color: #e5a097;
+}
+.r-popup-error__acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.35rem; }
+
+@media (max-width: 640px) {
+  .r-popup-error__card { grid-template-columns: 1fr; }
+  .r-popup-error__acciones .r-btn { flex: 1 1 auto; }
+}
 
 /* ------------------------------------------------------------- experien. -- */
 .r-exp { display: grid; gap: clamp(2.4rem, 5vw, 4rem); }
@@ -769,9 +952,6 @@ p { color: var(--color-text-secondary); }
 /* -------------------------------------------------------------- opiniones -- */
 .r-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
 .r-quote {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
   padding: 1.7rem;
   display: grid;
   gap: 1.1rem;
@@ -843,9 +1023,6 @@ p { color: var(--color-text-secondary); }
 /* ------------------------------------------------------------------- cta -- */
 .r-cta {
   position: relative;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
   padding: clamp(2.2rem, 5vw, 3.6rem);
   display: grid;
   gap: 1.2rem;
@@ -861,7 +1038,7 @@ p { color: var(--color-text-secondary); }
 .r-footer__brand { display: grid; gap: 0.9rem; max-width: 360px; }
 .r-footer__brand p { font-size: 0.88rem; }
 .r-footer__links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
-.r-footer__links a { font-family: var(--font-heading); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-secondary); transition: color 0.2s var(--ease); }
+.r-footer__links a { letter-spacing: 0.1em; transition: color 0.2s var(--ease); }
 .r-footer__links a:hover { color: var(--color-accent); }
 .r-footer__bottom {
   margin-top: 2.6rem;
@@ -903,7 +1080,6 @@ p { color: var(--color-text-secondary); }
 .reveal.is-visible { opacity: 1; transform: none; }
 .reveal[data-delay="1"] { transition-delay: 0.08s; }
 .reveal[data-delay="2"] { transition-delay: 0.16s; }
-.r-card.reveal.is-visible:hover { transform: translateY(-4px); }
 
 /* anclas por debajo del header sticky */
 main [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
