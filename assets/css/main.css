@@ -668,6 +668,24 @@ p { color: var(--color-text-secondary); }
 .r-datos__campos .r-campo input::placeholder { color: #7f7f78; opacity: 1; }
 .r-datos__campos .r-campo input:focus-visible { border-color: var(--color-accent); }
 
+/* Política de seña: casilla obligatoria antes de enviar la reserva. */
+.r-datos__sena {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.7rem;
+  max-width: 42rem;
+}
+.r-datos__sena input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+.r-datos__sena label { line-height: 1.5; cursor: pointer; }
+
 .r-datos__acciones {
   display: flex;
   flex-wrap: wrap;

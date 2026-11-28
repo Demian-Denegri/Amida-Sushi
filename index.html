@@ -520,8 +520,16 @@
 
               <div class="r-campo">
                 <label class="r-campo__etiqueta" for="cliente-email">Correo electrónico</label>
-                <input type="email" id="cliente-email" name="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+                <input type="email" id="cliente-email" name="email" autocomplete="email" placeholder="tucorreo@ejemplo.com"  required/>
               </div>
+            </div>
+
+            <!-- Política de seña: requisito para poder enviar la reserva -->
+            <div class="r-datos__sena">
+              <input type="checkbox" id="cliente-acepta-sena" name="acepta_sena" value="true" required />
+              <label class="r-note" for="cliente-acepta-sena">
+                Acepto la política de seña: la seña no se devuelve si no asisto a la reserva.
+              </label>
             </div>
 
             <div class="r-datos__acciones">
@@ -549,7 +557,7 @@
 
             <div class="r-confirmacion__contenido">
               <span class="r-eyebrow r-eyebrow--solo" id="confirmacion-reserva-estado">Reserva registrada</span>
-              <h3 class="r-kicker r-confirmacion__titulo" id="confirmacion-reserva-titulo">¡Tu reserva está confirmada!</h3>
+              <h3 class="r-kicker r-confirmacion__titulo" id="confirmacion-reserva-titulo">¡Tu reserva está Lista para confirmar!</h3>
               <p class="r-note r-confirmacion__texto" id="confirmacion-reserva-mensaje">
                 Gracias por elegir Amida Sushi. Guardamos tu solicitud y te esperamos en el local.
               </p>
@@ -570,6 +578,18 @@
                 <div class="r-confirmacion__dato">
                   <dt>Personas</dt>
                   <dd id="confirmacion-reserva-personas">—</dd>
+                </div>
+                <div class="r-confirmacion__dato">
+                  <dt>Código</dt>
+                  <dd id="confirmacion-reserva-codigo">—</dd>
+                </div>
+                <div class="r-confirmacion__dato">
+                  <dt>Seña</dt>
+                  <dd id="confirmacion-reserva-sena">—</dd>
+                </div>
+                <div class="r-confirmacion__dato">
+                  <dt>Vencimiento</dt>
+                  <dd id="confirmacion-reserva-vencimiento">—</dd>
                 </div>
               </dl>
 

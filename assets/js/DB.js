@@ -118,9 +118,14 @@ function cargarDatosReserva() {
   document.getElementById("personas").textContent = personas;
 }
 
-function msg_reservaCreada(reserva) {
+function msg_reservaCreada(reserva, data) {
   const card = document.getElementById("confirmacion-reserva");
   const fechaFormateada = reserva.fecha.split("-").reverse().join("/");
+  const montoFormateado = new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS",
+  }).format(data.sena_monto);
+
   document.getElementById("confirmacion-reserva-nombre").textContent =
     reserva.nombre;
   document.getElementById("confirmacion-reserva-fecha").textContent =
@@ -129,6 +134,18 @@ function msg_reservaCreada(reserva) {
     reserva.horario + " hs";
   document.getElementById("confirmacion-reserva-personas").textContent =
     reserva.personas;
+  document.getElementById("confirmacion-reserva-codigo").textContent =
+    data.codigo;
+  document.getElementById("confirmacion-reserva-sena").textContent =
+    montoFormateado;
+  document.getElementById("confirmacion-reserva-vencimiento").textContent =
+    new Date(data.vence_en).toLocaleString("es-AR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
 
   card.hidden = false;
   card.focus();
@@ -162,7 +179,7 @@ async function crearReserva(reserva) {
     console.error("Error al crear la reserva:", error);
     msg_error();
   } else {
-    msg_reservaCreada(reserva);
+    msg_reservaCreada(reserva, data);
   }
   return data;
 }
@@ -202,10 +219,11 @@ form.addEventListener("submit", async (e) => {
   const reserva = Object.fromEntries(datos.entries()); // convierte los datos del formulario en un objeto
   try {
     setBotonEnviando(true);
-    const reservaCreada = await crearReserva(reserva);
+    await crearReserva(reserva);
   } catch (error) {
     //para errores genericos, como problemas de red o errores inesperados
     console.error(error);
+    msg_error();
   } finally {
     setBotonEnviando(false);
   }
