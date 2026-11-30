@@ -79,6 +79,23 @@ window.CATALOGO_CONFIG = {
     });
   }
 
+  /* ---------------------------------- enlaces de WhatsApp del local --- */
+  function enlacesWhatsapp() {
+    /* No son los del catálogo: usan el número de cada local.
+       data-wa-num permite elegir el número; por defecto, San Justo. */
+    var porDefecto = "5491151118183";
+    document.querySelectorAll("[data-amida-wa]").forEach(function (a) {
+      var num = a.getAttribute("data-wa-num") || porDefecto;
+      var msg = a.getAttribute("data-amida-wa");
+      a.setAttribute(
+        "href",
+        "https://wa.me/" + num + (msg ? "?text=" + encodeURIComponent(msg) : "")
+      );
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+    });
+  }
+
   /* ------------------------------------------------------- menú mobile --- */
   function menu() {
     var toggle = document.querySelector("[data-menu-toggle]");
@@ -196,6 +213,7 @@ window.CATALOGO_CONFIG = {
   /* --------------------------------------------------------------- init --- */
   function init() {
     aplicarConfig();
+    enlacesWhatsapp();
     menu();
     headerScroll();
     reveal();

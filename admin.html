@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0D0D" />
+  <title>Acceso administración — Amida Sushi</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js" defer></script>
+  <script src="/assets/js/DB.js" defer></script>
+  <script src="/assets/js/admin.js" defer></script>
+</head>
+<body>
+
+  <main class="r-section r-section--tight">
+    <div class="r-wrap r-wrap--admin">
+      <section class="r-login" id="vista-login" aria-labelledby="login-title">
+        <header class="r-head r-head--center">
+          <span class="r-eyebrow r-eyebrow--solo">Área privada</span>
+          <h1 id="login-title">Panel de administración</h1>
+          <p class="r-note">Ingresá con tu cuenta de Amida Sushi para gestionar las reservas.</p>
+        </header>
+
+        <form class="r-card r-login__form" id="login-form" aria-labelledby="login-title">
+          <div class="r-campo">
+            <label class="r-campo__etiqueta" for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              inputmode="email"
+              spellcheck="false"
+              placeholder="mail@deadmin.com.ar"
+              required
+            />
+          </div>
+
+          <div class="r-campo">
+            <label class="r-campo__etiqueta" for="password">Contraseña</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Tu Contraseña"
+              required
+            />
+          </div>
+
+          <p class="r-mensaje--error r-login__error" id="login-error" role="alert" hidden>
+            No pudimos iniciar sesión. Revisá tu email y contraseña.
+          </p>
+
+          <button class="admin-btn admin-btn--primary admin-btn--block" type="submit" id = "btn_login">Ingresar</button>
+        </form>
+      </section>
+      <section id = "vista-panel" hidden>
+        <header class="r-head r-head--center">
+          <h1 id="panel-title">Panel de administración</h1>
+          <p class="r-note">Bienvenido al panel de administración de Amida Sushi.</p>
+          <button class="admin-btn admin-btn--ghost admin-btn--sm" type="button" id = "btn_logout">Cerrar sesión</button>
+        </header>
+
+        <section class="r-reserva r-panel-reservas" aria-labelledby="reservas-titulo">
+          <div class="r-head">
+            <span class="r-eyebrow">Reservas</span>
+            <h2 class="r-kicker" id="reservas-titulo">Consultar por fechas</h2>
+            <p class="r-note">Elegí un rango de fechas para ver las reservas registradas.</p>
+          </div>
+
+          <div class="r-campo r-campo--fechas">
+            <label class="r-campo__etiqueta" for="admin-fechas">Rango de fechas</label>
+            <input type="text" id="admin-fechas" name="fechas" placeholder="Seleccioná un rango de fechas" readonly />
+          </div>
+
+          <div class="r-reservas-lista" id="lista-reservas" aria-live="polite"></div>
+
+          <div class="r-reserva__mensajes" id="admin-mensajes" role="status" aria-live="polite">
+            <p class="r-note r-mensaje--cargando" data-mensaje="cargando" hidden>Cargando reservas…</p>
+            <p class="r-note r-mensaje--error" data-mensaje="error" hidden>No pudimos cargar las reservas. Intentá de nuevo.</p>
+            <p class="r-note r-mensaje--sin-reservas" data-mensaje="sin-reservas" hidden>No hay reservas en ese rango de fechas.</p>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+</body>
+</html>
