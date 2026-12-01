@@ -68,7 +68,7 @@
     const { error } = await db.auth.signOut();
     if (error) throw error;
   }
-async function obtenerSesion() {
+  async function obtenerSesion() {
     const { data, error } = await db.auth.getSession();
     if (error) throw error;
     return data.session; // Devuelve la sesión actual o null si no hay sesión
@@ -79,11 +79,18 @@ async function obtenerSesion() {
   async function obtenerReservasPorRango(desde, hasta) {
     const { data, error } = await db
       .from("reservas")
-      .select("id,cantidad_personas,codigo,telefono,email,fecha,hora,nombre,estado")
+      .select(
+        "id,cantidad_personas,codigo,telefono,email,fecha,hora,nombre,estado",
+      )
       .gte("fecha", desde)
       .lte("fecha", hasta)
       .order("fecha", { ascending: true })
       .order("hora", { ascending: true });
+    if (error) throw error;
+    return data;
+  }
+  async function cancelarReserva(id) {
+    const { data, error } = await db.rpc("cancelar_reserva", { p_id: id});
     if (error) throw error;
     return data;
   }
@@ -98,5 +105,6 @@ async function obtenerSesion() {
     signOut,
     obtenerSesion,
     obtenerReservasPorRango,
+    cancelarReserva,
   });
 })();

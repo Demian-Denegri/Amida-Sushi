@@ -33,7 +33,8 @@ function btn_logout() {
   });
 }
 
-async function obtenerReservasPorRango(desde, hasta) { // Función para obtener reservas por rango de fechas
+async function obtenerReservasPorRango(desde, hasta) {
+  // Función para obtener reservas por rango de fechas
   try {
     const reservas = await DB.obtenerReservasPorRango(desde, hasta);
     console.log("Reservas obtenidas:", reservas);
@@ -56,17 +57,45 @@ function renderReservas(reservas) {
   reservas.forEach((reserva) => {
     const reservaDiv = document.createElement("div");
     reservaDiv.classList.add("reserva-item");
-    reservaDiv.innerHTML = `
-      <h3>${reserva.nombre}</h3>
-      <p>${reserva.email}</p>
-      <p>${reserva.telefono}</p>
-      <p>${reserva.cantidad_personas} personas</p>
-      <p>Estado: ${reserva.estado}</p>
-      <p>Código: ${reserva.codigo}</p>
-      <p>${reserva.fecha.split("-").reverse().join("/")} a las ${reserva.hora.slice(0, 5)} hs</p>
-      <button class="admin-btn admin-btn--danger" onclick="cancelarReserva('${reserva.id}')"> Cancelar reserva </button>
-    `;
+
+    const nombre = document.createElement("h3");
+    nombre.textContent = reserva.nombre;
+    const email = document.createElement("p");
+    email.textContent = reserva.email;
+    const telefono = document.createElement("p");
+    telefono.textContent = reserva.telefono;
+    const cantidadPersonas = document.createElement("p");
+    cantidadPersonas.textContent = `${reserva.cantidad_personas} personas`;
+    const estado = document.createElement("p");
+    estado.textContent = `Estado: ${reserva.estado}`;
+    const codigo = document.createElement("p");
+    codigo.textContent = `Código: ${reserva.codigo}`;
+    const fecha = document.createElement("p");
+    fecha.textContent = `${reserva.fecha.split("-").reverse().join("/")} a las ${reserva.hora.slice(0, 5)} hs`;
+
+    if(reserva.estado === "pendiente_pago" || reserva.estado === "confirmada") {
+
+    
+    const botonCancelar = document.createElement("button");
+    botonCancelar.classList.add("admin-btn", "admin-btn--danger");
+    botonCancelar.textContent = "Cancelar reserva";
+    botonCancelar.addEventListener("click", async () => {
+      console.log(`Cancelando reserva con ID: ${reserva.id}`);
+      await DB.cancelarReserva(reserva.id);
+      console.log(`Cancelando reserva con ID: ${reserva.id}`);
+      reservaDiv.appendChild(botonCancelar);
+    });
+    }
+
     contenedor.appendChild(reservaDiv);
+    reservaDiv.appendChild(nombre);
+    reservaDiv.appendChild(email);
+    reservaDiv.appendChild(telefono);
+    reservaDiv.appendChild(cantidadPersonas);
+    reservaDiv.appendChild(estado);
+    reservaDiv.appendChild(codigo);
+    reservaDiv.appendChild(fecha);
+    
   });
 }
 
@@ -91,6 +120,15 @@ async function cargarReservas(desde, hasta) {
     document.querySelector("[data-mensaje='error']").hidden = false;
   } finally {
     document.querySelector("[data-mensaje='cargando']").hidden = true;
+  }
+}
+
+async function cancelarReserva(id) {
+  try {
+    await DB.cancelarReserva(id);
+  } catch (error) {
+    console.error("Error al cancelar la reserva:", error);
+    throw error;
   }
 }
 
