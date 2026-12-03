@@ -79,6 +79,23 @@ window.CATALOGO_CONFIG = {
     });
   }
 
+  /* ---------------------------------- enlaces de WhatsApp del local --- */
+  function enlacesWhatsapp() {
+    /* No son los del catálogo: usan el número de WhatsApp de la demo.
+       data-wa-num permite elegir el número; si falta, usa el de respaldo. */
+    var porDefecto = "5491168220298";
+    document.querySelectorAll("[data-amida-wa]").forEach(function (a) {
+      var num = a.getAttribute("data-wa-num") || porDefecto;
+      var msg = a.getAttribute("data-amida-wa");
+      a.setAttribute(
+        "href",
+        "https://wa.me/" + num + (msg ? "?text=" + encodeURIComponent(msg) : "")
+      );
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+    });
+  }
+
   /* ------------------------------------------------------- menú mobile --- */
   function menu() {
     var toggle = document.querySelector("[data-menu-toggle]");
@@ -196,6 +213,7 @@ window.CATALOGO_CONFIG = {
   /* --------------------------------------------------------------- init --- */
   function init() {
     aplicarConfig();
+    enlacesWhatsapp();
     menu();
     headerScroll();
     reveal();

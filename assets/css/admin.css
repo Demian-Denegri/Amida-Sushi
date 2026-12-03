@@ -1,0 +1,294 @@
+/* admin.css — estilos específicos del panel de administración. */
+
+#vista-login[hidden],
+#vista-panel[hidden] { display: none !important; }
+
+/* El panel usa todo el ancho disponible, no una columna central angosta. */
+.r-wrap--admin { width: min(100% - 2.6rem, 1440px); }
+
+#vista-panel > .r-head {
+  max-width: none;
+  margin-inline: 0;
+  text-align: left;
+  justify-items: start;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+}
+#vista-panel > .r-head h1,
+#vista-panel > .r-head p { grid-column: 1; }
+#vista-panel > .r-head .admin-btn { grid-column: 2; grid-row: 1 / span 2; }
+
+#vista-panel .r-panel-reservas {
+  max-width: none;
+  margin: 1.25rem 0 0;
+}
+#vista-panel .r-panel-reservas .r-campo { max-width: 360px; }
+
+.r-panel-filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 360px));
+  gap: 1rem;
+  align-items: end;
+}
+.r-panel-filtros .r-campo { margin: 0; }
+
+/* Flatpickr dentro del panel admin. */
+.r-campo--fechas .flatpickr-input[readonly] { cursor: pointer; }
+.flatpickr-calendar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 18px 32px -20px var(--color-shadow);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+.flatpickr-calendar.arrowTop::before,
+.flatpickr-calendar.arrowTop::after,
+.flatpickr-calendar.arrowBottom::before,
+.flatpickr-calendar.arrowBottom::after { border-top-color: var(--color-border); border-bottom-color: var(--color-border); }
+.flatpickr-months .flatpickr-month,
+.flatpickr-current-month .flatpickr-monthDropdown-months,
+.flatpickr-current-month input.cur-year,
+span.flatpickr-weekday {
+  background: transparent;
+  color: var(--color-text);
+  fill: var(--color-text);
+}
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month { color: var(--color-text-secondary); fill: var(--color-text-secondary); }
+.flatpickr-months .flatpickr-prev-month:hover svg,
+.flatpickr-months .flatpickr-next-month:hover svg { fill: var(--color-accent); }
+.flatpickr-day {
+  color: var(--color-text-secondary);
+  border-color: transparent;
+}
+.flatpickr-day:hover,
+.flatpickr-day:focus {
+  background: var(--color-surface-2);
+  border-color: var(--color-border-hover);
+  color: var(--color-text);
+}
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange,
+.flatpickr-day.selected:hover,
+.flatpickr-day.startRange:hover,
+.flatpickr-day.endRange:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-bg);
+}
+.flatpickr-day.inRange,
+.flatpickr-day.prevMonthDay.inRange,
+.flatpickr-day.nextMonthDay.inRange,
+.flatpickr-day.today.inRange {
+  background: rgba(185, 138, 82, 0.18);
+  border-color: transparent;
+  box-shadow: -5px 0 0 rgba(185, 138, 82, 0.18), 5px 0 0 rgba(185, 138, 82, 0.18);
+  color: var(--color-text);
+}
+.flatpickr-day.today:not(.selected) { border-color: var(--color-accent); }
+.flatpickr-day.flatpickr-disabled,
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay { color: rgba(184, 181, 174, 0.45); }
+
+#vista-panel .r-reservas-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  align-items: stretch;
+  gap: 1rem;
+}
+#vista-panel .r-reservas-lista:empty { display: none; }
+
+.r-mensaje--sin-reservas { color: var(--color-accent); }
+
+/* Tarjeta por reserva (la genera el JS con .reserva-item).
+   Todas comparten altura: la grilla estira las celdas y el flex interno
+   empuja fecha/hora y acciones al pie, aunque falte algún dato. */
+.reserva-item {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 230px;
+  gap: 0.28rem;
+  padding: 1.15rem 1.2rem 1rem 1.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-2) 100%);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  box-shadow: 0 10px 24px -20px var(--color-shadow);
+  transition: border-color 0.22s var(--ease), transform 0.22s var(--ease),
+    box-shadow 0.22s var(--ease);
+}
+.reserva-item::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--color-accent);
+  opacity: 0.6;
+  transition: opacity 0.22s var(--ease);
+}
+.reserva-item:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 32px -20px var(--color-shadow);
+}
+.reserva-item:hover::before { opacity: 1; }
+
+.reserva-item h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.reserva-item p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Estado: cuarto <p> del marcado actual. Se muestra como etiqueta. */
+.reserva-item p:nth-of-type(4) {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid rgba(185, 138, 82, 0.35);
+  border-radius: 999px;
+  background: rgba(185, 138, 82, 0.1);
+  color: var(--color-accent-hover);
+  font-family: var(--font-heading);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.reserva-item p:nth-of-type(4)::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Código: quinto <p>. */
+.reserva-item p:nth-of-type(5) {
+  margin-top: 0.15rem;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.reserva-item p:nth-of-type(5)::before { content: "# "; }
+
+/* Fecha y hora: último <p>, anclado al pie con separador sutil. */
+.reserva-item p:nth-of-type(6) {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border-soft);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+/* Variantes de estado (si el JS agrega data-estado a .reserva-item). */
+.reserva-item[data-estado="confirmada"]::before { background: var(--color-accent); }
+.reserva-item[data-estado="pendiente"]::before { background: var(--color-accent-hover); }
+.reserva-item[data-estado="cancelada"]::before { background: var(--color-accent-secondary); }
+.reserva-item[data-estado="cancelada"] p:nth-of-type(4) {
+  border-color: rgba(140, 59, 46, 0.5);
+  background: rgba(140, 59, 46, 0.16);
+  color: #e5a097;
+}
+
+/* ------------------------------------------------------------- botones --- */
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.75rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.22s var(--ease), color 0.22s var(--ease),
+    border-color 0.22s var(--ease), transform 0.22s var(--ease);
+}
+.admin-btn:hover { transform: translateY(-1px); }
+.admin-btn:active { transform: translateY(0); }
+.admin-btn:focus-visible { outline: 2px solid var(--color-accent-hover); outline-offset: 2px; }
+.admin-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.admin-btn svg { width: 16px; height: 16px; flex: none; }
+
+.admin-btn--primary { background: var(--color-accent); color: var(--color-bg); }
+.admin-btn--primary:hover { background: var(--color-accent-hover); }
+
+.admin-btn--ghost { background: transparent; border-color: var(--color-border); }
+.admin-btn--ghost:hover { background: var(--color-surface); border-color: var(--color-border-hover); }
+
+.admin-btn--success { background: var(--color-accent); color: var(--color-bg); }
+.admin-btn--success:hover { background: var(--color-accent-hover); }
+
+.admin-btn--danger { background: transparent; border-color: var(--color-accent-secondary); color: #e5a097; }
+.admin-btn--danger:hover { background: rgba(140, 59, 46, 0.18); }
+
+.admin-btn--sm { min-height: 36px; padding: 0.5rem 0.9rem; font-size: 0.66rem; letter-spacing: 0.1em; }
+.admin-btn--block { width: 100%; }
+.r-login__form .admin-btn { margin-top: 0.35rem; }
+
+/* Estado de carga: admin.js agrega `r-btn--loading`; se soporta también
+   `admin-btn--loading` para botones creados desde el JS. */
+.admin-btn--loading::before,
+.r-btn--loading::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  flex: none;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: admin-btn-spin 0.7s linear infinite;
+}
+@keyframes admin-btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Fila de acciones dentro de cada tarjeta de reserva. */
+.reserva-item__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border-soft);
+}
+.reserva-item p:nth-of-type(6) + .reserva-item__acciones {
+  margin-top: 0.5rem;
+  padding-top: 0;
+  border-top: 0;
+}

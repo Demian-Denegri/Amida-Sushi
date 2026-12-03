@@ -1075,6 +1075,27 @@ p { color: var(--color-text-secondary); }
 .r-wa:hover { transform: translateY(-3px); background: #23a05f; }
 .r-wa svg { width: 22px; height: 22px; flex: none; }
 
+/* ----------------------------------------------------------------- login -- */
+/* Acceso al panel: reutiliza tarjeta, campos, mensaje y botón del catálogo. */
+.r-login {
+  display: grid;
+  gap: clamp(1.6rem, 4vw, 2.4rem);
+  max-width: 430px;
+  margin-inline: auto;
+}
+.r-login h1 {
+  font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+  text-transform: uppercase;
+}
+.r-login__form {
+  gap: 1.25rem;
+  padding: clamp(1.6rem, 4vw, 2.4rem);
+}
+.r-login__form:hover { border-color: var(--color-border); transform: none; }
+.r-login__form .r-btn { margin-top: 0.35rem; }
+/* Sin `display`: el atributo hidden debe poder ocultar el mensaje de error. */
+.r-login__error { font-size: 0.88rem; line-height: 1.5; }
+
 /* ---------------------------------------------------------------- reveal -- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: none; }
