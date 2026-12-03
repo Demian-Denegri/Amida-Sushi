@@ -24,6 +24,14 @@
 }
 #vista-panel .r-panel-reservas .r-campo { max-width: 360px; }
 
+.r-panel-filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 360px));
+  gap: 1rem;
+  align-items: end;
+}
+.r-panel-filtros .r-campo { margin: 0; }
+
 /* Flatpickr dentro del panel admin. */
 .r-campo--fechas .flatpickr-input[readonly] { cursor: pointer; }
 .flatpickr-calendar {
@@ -278,4 +286,9 @@ span.flatpickr-weekday {
   margin-top: 0.75rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--color-border-soft);
+}
+.reserva-item p:nth-of-type(6) + .reserva-item__acciones {
+  margin-top: 0.5rem;
+  padding-top: 0;
+  border-top: 0;
 }

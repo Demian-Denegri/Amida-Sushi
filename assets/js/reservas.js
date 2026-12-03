@@ -5,7 +5,7 @@
 
   const DB = window.DB;
   const porId = (id) => document.getElementById(id);
-  const NUMERO_RESPALDO = "5491151118183"; // WhatsApp por defecto (San Justo)
+  const NUMERO_RESPALDO = "5491168220298"; // WhatsApp por defecto
 
   let datosPago = null;
 

@@ -77,9 +77,27 @@
             <p class="r-note">Elegí un rango de fechas para ver las reservas registradas.</p>
           </div>
 
-          <div class="r-campo r-campo--fechas">
-            <label class="r-campo__etiqueta" for="admin-fechas">Rango de fechas</label>
-            <input type="text" id="admin-fechas" name="fechas" placeholder="Seleccioná un rango de fechas" readonly />
+          <div class="r-panel-filtros">
+            <div class="r-campo r-campo--fechas">
+              <label class="r-campo__etiqueta" for="admin-fechas">Rango de fechas</label>
+              <input type="text" id="admin-fechas" name="fechas" placeholder="Seleccioná un rango de fechas" readonly />
+            </div>
+
+            <div class="r-campo r-campo--estado">
+              <label class="r-campo__etiqueta" for="admin-estado">Estado</label>
+              <select id="admin-estado" name="estado">
+                <option value="sinFiltro">Sin filtro</option>
+                <option value="vencida">Vencidas</option>
+                <option value="cancelada">Canceladas</option>
+                <option value="pendiente_pago">Pendientes de pago</option>
+                <option value="confirmada">Confirmadas</option>
+              </select>
+            </div>
+
+            <div class="r-campo r-campo--buscar">
+              <label class="r-campo__etiqueta" for="admin-buscar">Buscar</label>
+              <input type="text" id="admin-buscar" name="buscar" placeholder="Nombre, código o email" />
+            </div>
           </div>
 
           <div class="r-reservas-lista" id="lista-reservas" aria-live="polite"></div>

@@ -73,20 +73,6 @@ function renderReservas(reservas) {
     const fecha = document.createElement("p");
     fecha.textContent = `${reserva.fecha.split("-").reverse().join("/")} a las ${reserva.hora.slice(0, 5)} hs`;
 
-    if(reserva.estado === "pendiente_pago" || reserva.estado === "confirmada") {
-
-    
-    const botonCancelar = document.createElement("button");
-    botonCancelar.classList.add("admin-btn", "admin-btn--danger");
-    botonCancelar.textContent = "Cancelar reserva";
-    botonCancelar.addEventListener("click", async () => {
-      console.log(`Cancelando reserva con ID: ${reserva.id}`);
-      await DB.cancelarReserva(reserva.id);
-      console.log(`Cancelando reserva con ID: ${reserva.id}`);
-      reservaDiv.appendChild(botonCancelar);
-    });
-    }
-
     contenedor.appendChild(reservaDiv);
     reservaDiv.appendChild(nombre);
     reservaDiv.appendChild(email);
@@ -95,12 +81,66 @@ function renderReservas(reservas) {
     reservaDiv.appendChild(estado);
     reservaDiv.appendChild(codigo);
     reservaDiv.appendChild(fecha);
-    
+
+    if (
+      reserva.estado === "pendiente_pago" ||
+      reserva.estado === "confirmada"
+    ) {
+      const acciones = document.createElement("div");
+      acciones.classList.add("reserva-item__acciones");
+      const botonCancelar = document.createElement("button");
+      botonCancelar.classList.add("admin-btn", "admin-btn--danger");
+      botonCancelar.textContent = "Cancelar reserva";
+      botonCancelar.addEventListener("click", async () => {
+        console.log(`Cancelando reserva con ID: ${reserva.id}`);
+        await DB.cancelarReserva(reserva.id);
+        console.log(`Cancelando reserva con ID: ${reserva.id}`);
+        
+      });
+      acciones.appendChild(botonCancelar);
+      reservaDiv.appendChild(acciones);
+    }
   });
+}
+
+function valorFiltroReservasEstado() {
+  // Función para obtener el valor del filtro de estado de reservas
+  let estado = document.getElementById("admin-estado").value;
+  return estado;
+}
+
+function inputFiltroReservas() {
+  // Función para obtener el valor del input de búsqueda de reservas
+  let input = document
+    .getElementById("admin-buscar")
+    .value.toLowerCase()
+    .trim();
+  return input;
 }
 
 function formatearFecha(fecha) {
   return flatpickr.formatDate(fecha, "m-d-Y");
+}
+
+function filtrarPorEstado() {
+  let estado = valorFiltroReservasEstado();
+  let filtrada = reservasGlobales.filter((reserva) => {
+    if (estado == "sinFiltro") return true;
+    return reserva.estado === estado;
+  });
+  renderReservas(filtrada);
+  return filtrada;
+}
+
+function filtrarPorInput() {
+  let input = inputFiltroReservas();
+  let filtrada = reservasGlobales.filter((reserva) => {
+    return reserva.nombre.toLowerCase().includes(input) ||
+           reserva.codigo.toLowerCase().includes(input) ||
+           reserva.email.toLowerCase().includes(input);
+  });
+  renderReservas(filtrada);
+  return filtrada;
 }
 
 function ocultarMensajes() {
@@ -108,13 +148,13 @@ function ocultarMensajes() {
   document.querySelector("[data-mensaje='error']").hidden = true;
   document.querySelector("[data-mensaje='sin-reservas']").hidden = true;
 }
-
+let reservasGlobales = [];
 async function cargarReservas(desde, hasta) {
   ocultarMensajes();
   document.querySelector("[data-mensaje='cargando']").hidden = false;
   try {
-    const reservas = await obtenerReservasPorRango(desde, hasta);
-    renderReservas(reservas);
+    reservasGlobales = await obtenerReservasPorRango(desde, hasta);
+    renderReservas(reservasGlobales);
   } catch (error) {
     console.error("Error al obtener las reservas:", error);
     document.querySelector("[data-mensaje='error']").hidden = false;
@@ -159,6 +199,10 @@ function inicializarSelectorFechas() {
   });
 }
 
+document.getElementById("admin-estado").addEventListener("change", () => {
+  filtrarPorEstado();
+});
+
 document.getElementById("login-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const login = {
@@ -185,7 +229,9 @@ document.getElementById("login-form").addEventListener("submit", async (e) => {
     document.getElementById("login-form").reset();
   }
 });
-
+document.getElementById("admin-buscar").addEventListener("input", () => {
+  filtrarPorInput();
+});
 document.getElementById("btn_logout").addEventListener("click", btn_logout());
 
 document.addEventListener("DOMContentLoaded", async () => {

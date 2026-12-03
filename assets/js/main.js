@@ -81,9 +81,9 @@ window.CATALOGO_CONFIG = {
 
   /* ---------------------------------- enlaces de WhatsApp del local --- */
   function enlacesWhatsapp() {
-    /* No son los del catálogo: usan el número de cada local.
-       data-wa-num permite elegir el número; por defecto, San Justo. */
-    var porDefecto = "5491151118183";
+    /* No son los del catálogo: usan el número de WhatsApp de la demo.
+       data-wa-num permite elegir el número; si falta, usa el de respaldo. */
+    var porDefecto = "5491168220298";
     document.querySelectorAll("[data-amida-wa]").forEach(function (a) {
       var num = a.getAttribute("data-wa-num") || porDefecto;
       var msg = a.getAttribute("data-amida-wa");
