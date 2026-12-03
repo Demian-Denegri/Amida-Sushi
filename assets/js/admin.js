@@ -21,8 +21,9 @@ function mostrarPanel(boolean) {
   }
 }
 
-function btn_logout() {
+function setupLogoutButton() {
   const boton = document.getElementById("btn_logout");
+  if (!boton) return;
   boton.addEventListener("click", async () => {
     try {
       await DB.signOut();
@@ -232,7 +233,7 @@ document.getElementById("login-form").addEventListener("submit", async (e) => {
 document.getElementById("admin-buscar").addEventListener("input", () => {
   filtrarPorInput();
 });
-document.getElementById("btn_logout").addEventListener("click", btn_logout());
+setupLogoutButton();
 
 document.addEventListener("DOMContentLoaded", async () => {
   try {
