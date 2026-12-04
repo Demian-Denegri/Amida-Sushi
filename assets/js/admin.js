@@ -1,4 +1,5 @@
 function btn_login(estado) {
+  // Función para cambiar el estado del botón de login
   const boton = document.getElementById("btn_login");
   if (estado) {
     boton.disabled = true;
@@ -12,6 +13,7 @@ function btn_login(estado) {
 }
 
 function mostrarPanel(boolean) {
+  // Función para mostrar u ocultar el panel de administración según Si se es o NO administrador
   if (boolean) {
     document.getElementById("vista-login").hidden = true;
     document.getElementById("vista-panel").hidden = false;
@@ -47,6 +49,7 @@ async function obtenerReservasPorRango(desde, hasta) {
 }
 
 function renderReservas(reservas) {
+  // Función para renderizar las reservas.
   const contenedor = document.getElementById("lista-reservas");
   contenedor.innerHTML = "";
   if (reservas.length === 0) {
@@ -89,16 +92,63 @@ function renderReservas(reservas) {
     ) {
       const acciones = document.createElement("div");
       acciones.classList.add("reserva-item__acciones");
+      const errorAccion = document.querySelector(
+        "[data-mensaje='error-accion']",
+      );
+
+      // Confirmar pago: solo mientras la reserva espera la seña
+      if (reserva.estado === "pendiente_pago") {
+        const botonConfirmar = document.createElement("button");
+        botonConfirmar.classList.add("admin-btn", "admin-btn--success");
+        botonConfirmar.textContent = "Confirmar pago";
+        botonConfirmar.addEventListener("click", async () => {
+          if (
+            !confirm(
+              `¿Ya verificaste que la seña de ${reserva.nombre} ingresó a la cuenta?`,
+            )
+          )
+            return;
+
+          botonConfirmar.disabled = true;
+
+          try {
+            await DB.confirmarPago(reserva.id);
+          } catch (error) {
+            console.error("Error al confirmar el pago:", error);
+          } finally {
+            await recargarReservas();
+          }
+        });
+        acciones.appendChild(botonConfirmar);
+      }
+
+      // Cancelar: SOLO!! pendientes y confirmadas
       const botonCancelar = document.createElement("button");
       botonCancelar.classList.add("admin-btn", "admin-btn--danger");
       botonCancelar.textContent = "Cancelar reserva";
       botonCancelar.addEventListener("click", async () => {
-        console.log(`Cancelando reserva con ID: ${reserva.id}`);
-        await DB.cancelarReserva(reserva.id);
-        console.log(`Cancelando reserva con ID: ${reserva.id}`);
-        
+        if (
+          !confirm(
+            `¿Cancelar la reserva de ${reserva.nombre}? La seña no se devuelve.`,
+          )
+        )
+          return;
+
+        botonCancelar.disabled = true;
+
+        try {
+          await DB.cancelarReserva(reserva.id);
+        } catch (error) {
+          console.error("Error al cancelar la reserva:", error);
+          errorAccion.textContent = error.message;
+          errorAccion.hidden = false;
+        } finally {
+          await recargarReservas();
+          filtrarReservas();
+        }
       });
       acciones.appendChild(botonCancelar);
+
       reservaDiv.appendChild(acciones);
     }
   });
@@ -120,37 +170,49 @@ function inputFiltroReservas() {
 }
 
 function formatearFecha(fecha) {
+  // Función para formatear la fecha en el formato "m-d-Y" que espera la base de datos
   return flatpickr.formatDate(fecha, "m-d-Y");
 }
 
-function filtrarPorEstado() {
-  let estado = valorFiltroReservasEstado();
-  let filtrada = reservasGlobales.filter((reserva) => {
-    if (estado == "sinFiltro") return true;
-    return reserva.estado === estado;
-  });
-  renderReservas(filtrada);
-  return filtrada;
+async function recargarReservas() {
+  // Función para recargar las reservas según el rango de fechas seleccionado
+  // Sin selector o sin rango completo, no hay nada que recargar
+  if (!selectorFechas || selectorFechas.selectedDates.length !== 2) return;
+
+  const [desde, hasta] = selectorFechas.selectedDates;
+  await cargarReservas(formatearFecha(desde), formatearFecha(hasta));
 }
 
-function filtrarPorInput() {
-  let input = inputFiltroReservas();
-  let filtrada = reservasGlobales.filter((reserva) => {
-    return reserva.nombre.toLowerCase().includes(input) ||
-           reserva.codigo.toLowerCase().includes(input) ||
-           reserva.email.toLowerCase().includes(input);
+function filtrarReservas() {
+  // Función para filtrar las reservas según el estado y el input de búsqueda
+  const estado = valorFiltroReservasEstado();
+  const input = inputFiltroReservas().toLowerCase();
+
+  const filtrada = reservasGlobales.filter((reserva) => {
+    const coincideEstado = estado === "sinFiltro" || reserva.estado === estado;
+
+    const coincideInput =
+      input === "" ||
+      reserva.nombre.toLowerCase().includes(input) ||
+      reserva.codigo.toLowerCase().includes(input) ||
+      reserva.email.toLowerCase().includes(input);
+
+    return coincideEstado && coincideInput;
   });
+
   renderReservas(filtrada);
   return filtrada;
 }
 
 function ocultarMensajes() {
+  // Función para ocultar los mensajes de carga, error y sin reservas
   document.querySelector("[data-mensaje='cargando']").hidden = true;
   document.querySelector("[data-mensaje='error']").hidden = true;
   document.querySelector("[data-mensaje='sin-reservas']").hidden = true;
 }
-let reservasGlobales = [];
+let reservasGlobales = []; // Variable global para almacenar las reservas obtenidas del servidor
 async function cargarReservas(desde, hasta) {
+  // Función para cargar las reservas según el rango de fechas seleccionado
   ocultarMensajes();
   document.querySelector("[data-mensaje='cargando']").hidden = false;
   try {
@@ -165,6 +227,7 @@ async function cargarReservas(desde, hasta) {
 }
 
 async function cancelarReserva(id) {
+  // Función para cancelar una reserva por su ID
   try {
     await DB.cancelarReserva(id);
   } catch (error) {
@@ -201,7 +264,7 @@ function inicializarSelectorFechas() {
 }
 
 document.getElementById("admin-estado").addEventListener("change", () => {
-  filtrarPorEstado();
+  filtrarReservas();
 });
 
 document.getElementById("login-form").addEventListener("submit", async (e) => {
@@ -231,7 +294,7 @@ document.getElementById("login-form").addEventListener("submit", async (e) => {
   }
 });
 document.getElementById("admin-buscar").addEventListener("input", () => {
-  filtrarPorInput();
+  filtrarReservas();
 });
 setupLogoutButton();
 
