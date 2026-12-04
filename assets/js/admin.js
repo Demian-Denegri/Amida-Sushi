@@ -89,16 +89,65 @@ function renderReservas(reservas) {
     ) {
       const acciones = document.createElement("div");
       acciones.classList.add("reserva-item__acciones");
+      const errorAccion = document.querySelector(
+        "[data-mensaje='error-accion']",
+      );
+
+      // Confirmar pago: solo mientras la reserva espera la seña
+      if (reserva.estado === "pendiente_pago") {
+        const botonConfirmar = document.createElement("button");
+        botonConfirmar.classList.add("admin-btn", "admin-btn--success");
+        botonConfirmar.textContent = "Confirmar pago";
+        botonConfirmar.addEventListener("click", async () => {
+          if (
+            !confirm(
+              `¿Ya verificaste que la seña de ${reserva.nombre} ingresó a la cuenta?`,
+            )
+          )
+            return;
+
+          botonConfirmar.disabled = true;
+
+          try {
+            await DB.confirmarPago(reserva.id);
+          } catch (error) {
+            console.error("Error al confirmar el pago:", error);
+          } finally {
+            await recargarReservas();
+          }
+        });
+        acciones.appendChild(botonConfirmar);
+        
+      }
+
+      // Cancelar: pendientes y confirmadas
       const botonCancelar = document.createElement("button");
       botonCancelar.classList.add("admin-btn", "admin-btn--danger");
       botonCancelar.textContent = "Cancelar reserva";
       botonCancelar.addEventListener("click", async () => {
-        console.log(`Cancelando reserva con ID: ${reserva.id}`);
-        await DB.cancelarReserva(reserva.id);
-        console.log(`Cancelando reserva con ID: ${reserva.id}`);
-        
+        if (
+          !confirm(
+            `¿Cancelar la reserva de ${reserva.nombre}? La seña no se devuelve.`,
+          )
+        )
+          return;
+
+        botonCancelar.disabled = true;
+
+        try {
+          await DB.cancelarReserva(reserva.id);
+        } catch (error) {
+          console.error("Error al cancelar la reserva:", error);
+          errorAccion.textContent = error.message;
+          errorAccion.hidden = false;
+        } finally {
+          await recargarReservas(); //TEMPORAL UNIFICAR LAS 3 EN UNA UNICA FUNCION
+          filtrarPorEstado();
+          filtrarPorInput()
+        }
       });
       acciones.appendChild(botonCancelar);
+
       reservaDiv.appendChild(acciones);
     }
   });
@@ -123,6 +172,13 @@ function formatearFecha(fecha) {
   return flatpickr.formatDate(fecha, "m-d-Y");
 }
 
+async function recargarReservas() {
+  // Sin selector o sin rango completo, no hay nada que recargar
+  if (!selectorFechas || selectorFechas.selectedDates.length !== 2) return;
+
+  const [desde, hasta] = selectorFechas.selectedDates;
+  await cargarReservas(formatearFecha(desde), formatearFecha(hasta));
+}
 function filtrarPorEstado() {
   let estado = valorFiltroReservasEstado();
   let filtrada = reservasGlobales.filter((reserva) => {
@@ -136,9 +192,11 @@ function filtrarPorEstado() {
 function filtrarPorInput() {
   let input = inputFiltroReservas();
   let filtrada = reservasGlobales.filter((reserva) => {
-    return reserva.nombre.toLowerCase().includes(input) ||
-           reserva.codigo.toLowerCase().includes(input) ||
-           reserva.email.toLowerCase().includes(input);
+    return (
+      reserva.nombre.toLowerCase().includes(input) ||
+      reserva.codigo.toLowerCase().includes(input) ||
+      reserva.email.toLowerCase().includes(input)
+    );
   });
   renderReservas(filtrada);
   return filtrada;

@@ -95,6 +95,12 @@
     return data;
   }
 
+  async function confirmarPago(id) {
+    const { data, error } = await db.rpc("confirmar_pago", { p_reserva_id: id });
+    if (error) throw error;
+    return data;
+  }
+
   window.DB = Object.freeze({
     // Exponer solo las funciones que queremos que la UI use
     horariosDisponibles,
@@ -106,5 +112,6 @@
     obtenerSesion,
     obtenerReservasPorRango,
     cancelarReserva,
+    confirmarPago,
   });
 })();
